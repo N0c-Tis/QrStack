@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QrStack | QR Code Generator</title>
+    <meta name="description" content="Generate and customize QR codes with QrStack.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <a href="#" class="logo">Qr<span>Stack</span></a>
+
+            <div class="creator-name">
+                <span class="creator-line"></span>
+                <span>CRAFTED BY <strong>JP Binwag</strong></span>
+            </div>
+        </div>
+        <span class="nav-label">QR CODE GENERATOR</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">SIMPLE. CREATIVE. INSTANT.</span>
+
+            <h1>Create your own<br>
+                <span>QR experience.</span>
+            </h1>
+
+            <p>
+                Generate and customize QR codes with your own style.
+                Simple, fast, and free.
+            </p>
+        </section>
+
+        <section class="generator">
+
+            <!-- CUSTOMIZATION PANEL -->
+            <div class="editor">
+
+                <h2>QR Configuration</h2>
+                <p class="section-description">
+                    Enter your content and personalize your QR code.
+                </p>
+
+                <label for="qrInput">Your URL or text</label>
+
+                <textarea
+                    id="qrInput"
+                    placeholder="Paste a website URL or enter text..."
+                    rows="3"
+                ></textarea>
+
+                <p class="input-hint">
+                    Press Generate QR Code when you're ready.
+                </p>
+
+                <div class="divider"></div>
+
+                <h3>QR Colors</h3>
+
+                <div class="color-grid">
+                    <div class="field-group">
+                        <label for="qrColor">QR Color</label>
+                        <input type="color" id="qrColor" value="#20c878">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="bgColor">Background</label>
+                        <input type="color" id="bgColor" value="#ffffff">
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <h3>QR Pattern</h3>
+
+                <label for="dotStyle">Main Pattern</label>
+                <select id="dotStyle">
+                    <option value="square">Square</option>
+                    <option value="dots">Dots</option>
+                    <option value="rounded">Rounded</option>
+                    <option value="classy">Classy</option>
+                    <option value="classy-rounded">Classy Rounded</option>
+                    <option value="extra-rounded">Extra Rounded</option>
+                </select>
+
+                <div class="divider"></div>
+
+                <h3>Corner Customization</h3>
+                <p class="input-hint">
+                    Customize the three outer corner markers and their inner dots.
+                </p>
+
+                <label for="cornerStyle">Outer Corner Style</label>
+                <select id="cornerStyle">
+                    <option value="square">Square</option>
+                    <option value="dot">Dot</option>
+                    <option value="extra-rounded">Extra Rounded</option>
+                </select>
+
+                <label for="cornerOuterColor">Outer Corner Color</label>
+                <input type="color" id="cornerOuterColor" value="#20c878">
+
+                <label for="cornerDotStyle">Inner Corner Dot Style</label>
+                <select id="cornerDotStyle">
+                    <option value="square">Square</option>
+                    <option value="dot">Dot</option>
+                </select>
+
+                <label for="cornerInnerColor">Inner Corner Dot Color</label>
+                <input type="color" id="cornerInnerColor" value="#20c878">
+
+                <div class="divider"></div>
+
+                <h3>Center Image / Logo</h3>
+
+                <label for="logoInput">Upload Image</label>
+                <input
+                    type="file"
+                    id="logoInput"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <div id="logoControls" class="logo-controls hidden">
+
+                    <label for="logoSize">
+                        Logo Size:
+                        <span id="logoSizeValue">15%</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="logoSize"
+                        min="8"
+                        max="20"
+                        value="15"
+                    >
+
+                    <button type="button" id="removeLogoBtn" class="remove-btn">
+                        Remove Image
+                    </button>
+
+                </div>
+
+                <p class="input-hint">
+                    Use a small logo to help maintain QR readability.
+                </p>
+
+                <div class="divider"></div>
+
+                <button id="generateBtn" class="generate-btn">
+                    Generate QR Code
+                </button>
+
+            </div>
+
+            <!-- PREVIEW PANEL -->
+            <div class="preview">
+
+                <div class="preview-heading">
+                    <div>
+                        <h2>QR Preview</h2>
+                        <p class="section-description">
+                            Your generated QR code will appear here.
+                        </p>
+                    </div>
+
+                    <span class="preview-status" id="previewStatus">
+                        NOT GENERATED
+                    </span>
+                </div>
+
+                <div id="qrCanvas" class="qr-canvas">
+                    <div class="placeholder">
+                        <span>QR</span>
+                        <p>Your QR code will appear here</p>
+                    </div>
+                </div>
+
+                <p class="preview-note">
+                    Customize your QR after generating it to see changes instantly.
+                </p>
+
+                <button id="downloadBtn" class="download-btn" disabled>
+                    Download PNG
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 QrStack. Create something scannable.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
